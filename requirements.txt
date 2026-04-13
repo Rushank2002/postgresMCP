@@ -1,0 +1,14 @@
+#use python 3.14
+
+# ── Core (required everywhere) ──────────────────────────────────────────────
+mcp[server]>=1.0.0
+psycopg2-binary>=2.9
+
+# ── Local development only ───────────────────────────────────────────────────
+python-dotenv>=1.0          # reads .env; not needed on AWS
+
+# ── Production / AWS (HTTP transport + IAM secrets) ─────────────────────────
+boto3>=1.34                 # AWS Secrets Manager
+botocore>=1.34              # explicit dependency (safer for prod)
+starlette>=0.37,<1.0        # avoid breaking changes
+uvicorn[standard]>=0.29     # ASGI server
